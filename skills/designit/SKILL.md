@@ -56,3 +56,6 @@ Produce it in the template's shape so the write is a copy, not a rewrite:
 - Don't advance a round without the user's explicit word; "looks good" on one level
   isn't approval of the next.
 - Don't leave a decision whose consequences you haven't drilled into.
+- Don't break a fuzzy question into neat sub-questions. If you can't state it in one
+  clear sentence yet, name the area and move on — it sharpens once earlier decisions
+  land. The test is whether you can *ask* it precisely, not whether you can answer it.

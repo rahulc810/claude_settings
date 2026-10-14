@@ -67,6 +67,7 @@ pipeline). `last-reviewed` is bumped by `/prune` on a confirm-keep.
 | forge | utility | adversarial idea→skill assessor (fold / add / drop + rating) | utility | 2026-08-29 |
 | bug-echo | utility | after a fix, hunt structural twins of the bug, ranked | utility (post-fix) | 2026-08-29 |
 | distill | utility | compress material to what a skim misses + 3-4 lead points | utility | 2026-08-29 |
+| schematic | utility | diagram-first wiki doc for a non-code system, backed by captured ground truth | utility (document) | 2026-09-05 |
 | observer | utility | audit the setup *as used* — transcript-derived fire counts, session shape, round-trip waste | utility (periodic) | 2026-08-30 |
 | teachme | utility | closing concept-retro for a session | utility | 2026-08-28 |
 | tldr | utility | add a glance-readable TLDR to a markdown file | utility | 2026-08-28 |

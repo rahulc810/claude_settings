@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "allow": [
       "Bash(python -m pytest -q)",
@@ -7,7 +12,7 @@
       "Edit(/.claude/skills/planit/**)"
     ]
   },
-  "model": "claude-sonnet-5",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -154,13 +159,10 @@
   "enabledPlugins": {
     "playwright@claude-plugins-official": true
   },
-  "attribution": {
-    "sessionUrl": false,
-    "commit": "",
-    "pr": ""
-  },
   "outputStyle": "Concise",
+  "feedbackDrafts": "off",
   "effortLevel": "medium",
+  "promptSuggestionEnabled": false,
   "theme": "auto",
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,

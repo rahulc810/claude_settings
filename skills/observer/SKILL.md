@@ -1,6 +1,6 @@
 ---
 name: observer
-description: Audit the setup as it is actually used — session transcripts, skill/agent/MCP invocation counts, session shape, round-trip waste — and report ranked system-level findings. Trigger on:- observer, audit my setup, session audit, where am I wasting time, what isn't being used, is my workflow working.
+description: Audit the setup as it is actually used — session transcripts, skill/agent/MCP invocation counts, session shape, round-trip waste — and report ranked findings, each with a candidate fix and a route. Trigger on:- observer, audit my setup, session audit, where am I wasting time, what isn't being used, is my workflow working.
 argument-hint: "[window, default 30d] [optional project dir to scope to]"
 disable-model-invocation: true
 allowed-tools: Read, Glob, Grep, Bash
@@ -70,17 +70,24 @@ different artifact. Run it periodically, months apart, not per session.
    metric supports the claim. Drop anything you cannot state as a count.
 
 6. **Write `docs/observations/<YYYY-MM-DD>.md`** — window, session count, the three lens
-   tables, then ranked findings. Each finding: the claim, the count behind it, and a
-   routed destination.
+   tables, then ranked findings. Each finding: the claim, the count behind it, the
+   smallest plausible fix, and a routed destination.
 
-7. **Route, don't act.** Each finding names where it goes:
-   - a skill should change → a line in `docs/notice.md`, or a file in
-     `docs/skill-ideas/` for `/forge`
-   - the registry is stale or a skill looks dead → hand to `/prune`
-   - permission-prompt churn → hand to `/fewer-permission-prompts`, which already
-     specialises in that one lens
-   - `settings.json` / hooks → propose the edit, let the user apply it
+7. **Suggest a fix, route, don't act.** Each finding names **one candidate fix** — the
+   smallest change that would move the metric — then routes by the *shape* of that
+   change, not by which specialist owns it:
+   - one-liner (a config value, `CLAUDE.md` wording, a stale registry row) → propose the
+     edit inline, or hand to the narrow specialist: `/prune` for a dead registry row,
+     `/fewer-permission-prompts` for permission-prompt churn
+   - a skill's procedure / triggers / tools is mis-calibrated → a line in
+     `docs/notice.md`, or a file in `docs/skill-ideas/` for `/forge`
+   - plan-sized (a hook script, an MCP-server reconfig, a multi-file change, an alias +
+     doc) → `/designit` or `/plan-doc`, producing `specs/NNN-<slug>/`. The setup repo is
+     a codebase; a hook script is implement work.
+   - a judgement call with no change specified → surface it and stop
    - nothing to do → say so and close it
+
+   The fix is a hypothesis for the routed owner, not a spec — observer never applies it.
 
 ## Constraints
 
@@ -96,6 +103,10 @@ different artifact. Run it periodically, months apart, not per session.
   one-line aside, do not open a new investigation. The scope creep is the failure mode.
 - **Don't reimplement neighbours.** Permission churn belongs to
   `/fewer-permission-prompts`; static registry health belongs to `/prune`.
+- **The fix is a suggestion, not a design.** Name the smallest plausible change and
+  stop; the routed owner (`/forge`, `/prune`, `/fewer-permission-prompts`, `/designit`,
+  or an inline `settings.json` edit) does the real design. A finding whose fix needs a
+  paragraph is under-analysed or belongs wholly to that owner.
 - Transcripts contain the user's real work. Quote a prompt only where it is the evidence,
   and keep it to the shape (bare nudge, long paste), not the content.
 
@@ -104,5 +115,5 @@ different artifact. Run it periodically, months apart, not per session.
 - Report written to `docs/observations/<YYYY-MM-DD>.md`, with window, session count and
   date range stated at the top.
 - Every registry row and agent has a fire count or an explicit `insufficient window`.
-- Every finding carries its count and a routed destination.
+- Every finding carries its count, a candidate fix, and a routed destination.
 - Anything routed to `notice.md` or `docs/skill-ideas/` is actually written there.

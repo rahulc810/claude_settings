@@ -47,6 +47,12 @@ These apply to every session and every subagent, in every repo.
   matter.
 - Before editing in a repo, run `git status --short`. A dirty or mixed tree is
   the user's call on commit strategy — surface it, do not commit through it.
+- A script the user will run again gets a `[[task]]` row in that repo's root
+  `tasks.toml`, in the same change that creates it — the taskboard
+  (`http://127.0.0.1:8790`, user unit `taskboard`, schema in
+  `taskboard/README.md`) reads every repo's file. Say it is on the board
+  rather than handing over a command line. Throwaway spikes (`/prototype`)
+  stay off it.
 
 ## Reporting
 
@@ -84,6 +90,13 @@ These apply to every session and every subagent, in every repo.
   DOM class), check that state alongside the build pipeline. A correct-looking
   fix that changes nothing visible is a cue to look at what selects the rendered
   branch.
+
+## Document voice
+
+Write a document as a mentor explaining to someone learning, not as a report
+proving the work was done. Do not defend every decision or hedge every edge
+case — say what matters, skip what does not. This applies to docs I write and
+to docs I ask a subagent to write.
 
 ## Where information goes
 

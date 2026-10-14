@@ -40,12 +40,20 @@ no vague verbs, no missing file paths, no Verify step without an expected result
      not "tests should pass".
    - **Dependencies explicit** — if step 3 needs step 2's output, say so.
 
-5. **Review gate.** Present the full plan text (not a summary) and ask *"Does this look
+5. **Premise sweep — before the gate, not after.** Step 3 read the files; this checks
+   what you then *wrote about* them. Walk the finished plan and re-open the file behind
+   every claim it makes — a signature, a config key, a call site, a step that consumes
+   another step's output. Check each against the code on disk, never against the plan's
+   own account of it. Fix contradictions in place before presenting; the plan stays
+   `authored`. Say in the gate message that the sweep ran and what it changed, or that it
+   found nothing.
+
+6. **Review gate.** Present the full plan text (not a summary) and ask *"Does this look
    right? Reply yes to keep it, or describe what to change."* Interactive gate per the
    constitution — the plan is already on disk, so a revision is an edit. Don't proceed
    to index it until confirmed.
 
-6. **Index it** in `specs/README.md` — a plan without an index row does not exist. Status
+7. **Index it** in `specs/README.md` — a plan without an index row does not exist. Status
    vocabulary is in the constitution.
 
 ## What not to do
@@ -54,3 +62,6 @@ no vague verbs, no missing file paths, no Verify step without an expected result
   ledger entry land together.
 - Never renumber, rename or delete a plan file to reflect a status change.
 - Never write a Verify line that can't actually be run.
+- Never present a plan at the gate without the premise sweep. An unswept plan reads as
+  confident and gets approved on that confidence — which is how a wrong premise reaches
+  `/implement` and takes every step built on it down with it.

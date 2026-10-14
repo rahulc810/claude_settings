@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>schematic render</title>
+<body style="font:13px system-ui"><div id="log">loading…</div><div id="out"></div>
+<script type="module">
+const log = m => { document.getElementById('log').textContent = m; };
+const post = (n,b) => fetch('/save?name='+encodeURIComponent(n),{method:'POST',body:b});
+try {
+  const { convertToExcalidrawElements, exportToSvg } =
+    await import("https://esm.sh/@excalidraw/excalidraw@0.18.1");
+  await document.fonts.ready;          // else text widths are under-measured and the viewBox clips
+  const skeleton = await (await fetch('skeleton.json')).json();
+  const elements = convertToExcalidrawElements(skeleton);
+  const doc = { type:'excalidraw', version:2, source:'schematic',
+                elements, appState:{ viewBackgroundColor:'#ffffff' }, files:{} };
+  await post('out.excalidraw', JSON.stringify(doc));
+  const svg = await exportToSvg({ elements, files:null,
+    appState:{ exportWithDarkMode:false, exportBackground:true, exportPadding:16 } });
+  // exportToSvg's bounds disagree with element widths (observed 50px short on wide
+  // text), so trust the elements and restate the viewBox from them.
+  const P = 20;
+  const x0 = Math.min(...elements.map(e => e.x)) - P;
+  const y0 = Math.min(...elements.map(e => e.y)) - P;
+  const x1 = Math.max(...elements.map(e => e.x + (e.width || 0))) + P;
+  const y1 = Math.max(...elements.map(e => e.y + (e.height || 0))) + P;
+  svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+  svg.setAttribute('width', x1 - x0); svg.setAttribute('height', y1 - y0);
+  const bg = svg.querySelector('rect'); if (bg) {
+    bg.setAttribute('x', x0); bg.setAttribute('y', y0);
+    bg.setAttribute('width', x1 - x0); bg.setAttribute('height', y1 - y0); }
+  await post('out.svg', new XMLSerializer().serializeToString(svg));
+  document.getElementById('out').replaceChildren(svg.cloneNode(true));
+  window.__status = 'OK skeleton='+skeleton.length+' elements='+elements.length+
+    ' types='+[...new Set(elements.map(e=>e.type))].join('/');
+} catch(e) { window.__status = 'FAIL: '+e.message; }
+log(window.__status); document.title='done';
+</script>
