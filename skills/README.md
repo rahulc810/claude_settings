@@ -61,18 +61,24 @@ pipeline). `last-reviewed` is bumped by `/prune` on a confirm-keep.
 | query-db | overlay | inspect the `~/databases` SQLite stores | overlay | 2026-08-28 |
 | handoff | overlay | compact a session into a brief-mcp handoff | overlay | 2026-08-28 |
 | resume | overlay | sweep briefs/tasks/notes/wiki, pick a thread or start fresh | overlay | 2026-08-29 |
+| agenda | overlay | daily sweep of erp tasks + open briefs → six-check hygiene edits and a ≤5-item day plan | overlay (open-of-day) | 2026-11-02 |
 | postmortem | utility | write an incident postmortem | utility | 2026-08-28 |
+| problem-solving | utility | heuristic toolkit + 10-field record for a hard problem | utility (thinking) | 2026-10-14 |
+| learning | utility | six-phase learn method + 14-field notes record | utility (thinking) | 2026-10-16 |
 | prototype-ui | utility | throwaway UI variants for a look-and-feel call | utility | 2026-08-28 |
 | prune | utility | condense docs + sweep the skill registry | utility | 2026-08-28 |
 | forge | utility | adversarial idea→skill assessor (fold / add / drop + rating) | utility | 2026-08-29 |
 | bug-echo | utility | after a fix, hunt structural twins of the bug, ranked | utility (post-fix) | 2026-08-29 |
 | distill | utility | compress material to what a skim misses + 3-4 lead points | utility | 2026-08-29 |
+| scout | utility | sweep outside sources for a live question → compared candidates + adopt/borrow/reject verdict | utility (pre-design / mid-build) | 2026-10-30 |
+| sift | overlay | triage untriaged digests into a findings queue, retire them to attic | overlay (inbox) | 2026-10-28 |
 | schematic | utility | diagram-first wiki doc for a non-code system, backed by captured ground truth | utility (document) | 2026-09-05 |
 | observer | utility | audit the setup *as used* — transcript-derived fire counts, session shape, round-trip waste | utility (periodic) | 2026-08-30 |
 | teachme | utility | closing concept-retro for a session | utility | 2026-08-28 |
 | tldr | utility | add a glance-readable TLDR to a markdown file | utility | 2026-08-28 |
 | yt-notes | utility | structured notes from a YouTube video | utility | 2026-08-28 |
 | yt-tldr | utility | quick TL;DR from a YouTube video | utility | 2026-08-28 |
+| bro | utility | restate the last message in plain language | utility (macro) | 2026-10-17 |
 | consumer-impact (agent) | overlay | blast-radius trace of a devkit change | overlay | 2026-08-28 |
 | ledger (agent) | overlay | write the devkit COMPLETE_ACTIONS entry | overlay | 2026-08-28 |
 | verifier (agent) | overlay | run devkit tests + probe services | overlay | 2026-08-28 |

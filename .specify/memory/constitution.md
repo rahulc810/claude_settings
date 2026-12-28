@@ -13,6 +13,7 @@ code-review, optionally improve / security-review).
 | Artifact | Producer | Ready at | Consumed by |
 |---|---|---|---|
 | `CODEBASE.md`                | crawl          | fresh      | any skill |
+| `specs/NNN-<slug>/prior-art.md` | scout       | `ready`    | designit |
 | `specs/NNN-<slug>/spec.md`   | designit       | `accepted` | plan-doc |
 | `specs/NNN-<slug>/plan.md`   | plan-doc       | `authored` | implement, code-review |
 | `specs/NNN-<slug>/review.md` | code-review    | `open` / `closed` | resolve-review / finalize |
@@ -20,10 +21,9 @@ code-review, optionally improve / security-review).
 
 Every artifact opens with `status:` and `updated:` (YYYY-MM-DD). Status vocabularies:
 
-- spec:   `draft` → `accepted` → `superseded`
+- spec:   `draft` → `accepted` → `superseded` · prior-art: `draft` → `ready`
 - plan:   `authored` → `implemented` → `superseded` → `abandoned`
-- review: `open` → `worked-on` → `closed`
-- gate:   `awaiting-input` → `answered` → `consumed`
+- review: `open` → `worked-on` → `closed` · gate: `awaiting-input` → `answered` → `consumed`
 
 ## Kickback
 
@@ -67,3 +67,5 @@ relationships ("depends on step 3", "then calls X") is a diagram written the lon
 2. Files are canonical. Stores (MCP: brief, erp, wiki) are a mirror-only projection,
    except `specs/*/gates/*`, which the bridge may write back to.
 3. An artifact at its path with a ready `status:` is the only "produced" signal.
+4. An erp task is settled: decided, and to be acted on later. A brief is not settled:
+   a discussion still in progress.

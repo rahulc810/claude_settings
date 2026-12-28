@@ -24,7 +24,9 @@ implementation.
 
 2. **State your assumptions upfront**, and ask clarifying questions rather than guessing
    at anything that would change the design. Read the codebase to ground them — do not
-   guess the tech stack.
+   guess the tech stack. If `specs/NNN-<slug>/prior-art.md` is `ready`, seed Considered
+   Approaches from its candidates and verdict; if there is none, say in one line that no
+   prior-art sweep was done and why (`/scout` runs one).
 
 3. **Draft the design at one level of detail**, then present it and stop. This is a
    human gate (interactive — answered in-session per the constitution's gate protocol).
@@ -37,7 +39,7 @@ implementation.
 
 5. **On finalize, write the spec** to `specs/NNN-<slug>/spec.md` from
    `.specify/templates/spec-template.md`, `status: accepted`. Take `NNN` from the
-   `specs/` index. Then hand off: `/plan-doc` reads this spec and writes the plan.
+   `specs/` index — or reuse the dir `/scout` already reserved. Then hand off: `/plan-doc` reads this spec and writes the plan.
 
 ## The spec must carry
 

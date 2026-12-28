@@ -1,0 +1,38 @@
+# Tasks for taskboard (/storage1/Documents/code/taskboard); schema in taskboard/README.md.
+
+[[task]]
+id = "package-skills"
+group = "claude_settings"
+title = "Package skills for claude.ai"
+description = "Zip skills/<name>/ into dist/skills/ for drag-drop upload (none ticked = all)"
+cwd = "."
+command = ["scripts/package-skills.sh", "{chat}", "{skills}"]
+outputs = ["dist/skills"]
+
+  [[task.param]]
+  name = "chat"
+  type = "flag"
+  arg = "--chat"
+  label = "Chat-safe subset only (overrides the ticks below)"
+
+  [[task.param]]
+  name = "skills"
+  type = "multi"
+  label = "Skills"
+  options = ["bro", "bug-echo", "code-review", "crawl", "designit", "devkit-api-change", "diagnose", "distill", "finalize", "forge", "grill", "handoff", "implement", "improve", "land-feature", "learning", "lesson", "lesson-retro", "notice", "observer", "plan-doc", "postmortem", "problem-solving", "prototype", "prototype-ui", "prune", "query-db", "resolve-review", "resume", "schematic", "synced", "teachme", "tldr", "yt-notes", "yt-tldr"]
+
+[[task]]
+id = "skills-dashboard"
+group = "claude_settings"
+title = "Skills dashboard"
+description = "Rebuild dist/dashboard/skills.html: one tile per skill with fire counts, size and registry stats"
+cwd = "."
+command = ["python3", "-I", "scripts/skills_dashboard.py", "{days}"]
+outputs = ["dist/dashboard"]
+
+  [[task.param]]
+  name = "days"
+  type = "number"
+  arg = "--days"
+  label = "Usage window (days; transcripts are kept ~30)"
+  default = "30"

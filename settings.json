@@ -162,10 +162,44 @@
   "outputStyle": "Concise",
   "feedbackDrafts": "off",
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
   "promptSuggestionEnabled": false,
-  "theme": "auto",
+  "theme": "dark",
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public — this repo (/storage1/Documents/code/echo) has no remotes configured and could not be checked via gh (no origin remote present); treat as private/local-only until a remote is added",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: unknown — origin/HEAD unset, no remotes configured, repo has 0 tracked files",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — this repo (/storage1/Documents/code/echo) currently has no remotes",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: taskboard (http://127.0.0.1:8790, user systemd unit `taskboard`) — local-only service referenced in ~/.claude/CLAUDE.md standing instructions",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /storage1/Documents/code/echo (the working directory this session started in) — no remotes configured yet, so there is no remote trust boundary to scope against",
+      "**Org-specific CLIs**: None configured — shell history shows ansible/ansible-playbook/ansible-vault used heavily outside Claude Code (home-infra automation), but this is not corroborated as this repo's tooling",
+      "**Routine paths**: the code tree is /storage1/Documents/code (also reachable as /home/rahul/Documents/code — same files; use the /storage1 form consistently per standing instructions); never write to ~/databases"
+    ]
+  }
 }

@@ -7,6 +7,8 @@ argument-hint: "target: local | server (default: local)"
 
 Reconstruct the debugging session that just happened. Work from what's in the conversation and the actual changes made — don't theorize past the evidence.
 
+Stuck mid-problem → `/problem-solving`. Reconstructing a debug session that already ended → this skill.
+
 Pull out:
 - The symptom, and what the real root cause turned out to be (not the first suspect).
 - The dead ends: what looked guilty but wasn't, and why it was misleading.
